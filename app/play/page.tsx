@@ -7,11 +7,13 @@ import { loadScenario } from '@/lib/scenario'
 import { PuzzleCard } from '@/components/PuzzleCard'
 import { Timer } from '@/components/Timer'
 import { ProgressBar } from '@/components/ProgressBar'
+import { useHydrated } from '@/lib/use-hydrated'
 
 const scenario = loadScenario()
 
 export default function PlayPage() {
   const router = useRouter()
+  const hydrated = useHydrated()
   const {
     sessionStarted,
     sessionComplete,
@@ -29,13 +31,16 @@ export default function PlayPage() {
   }))
 
   useEffect(() => {
+    if (!hydrated) return
     if (!playerName) { router.replace('/'); return }
     if (!sessionStarted) { router.replace('/briefing'); return }
-  }, [playerName, sessionStarted, router])
+  }, [hydrated, playerName, sessionStarted, router])
 
   useEffect(() => {
     if (sessionComplete) router.push('/complete')
   }, [sessionComplete, router])
+
+  if (!hydrated) return null
 
   const puzzle = scenario.puzzles[currentPuzzleIndex]
   const puzzleState = puzzleStates[currentPuzzleIndex]

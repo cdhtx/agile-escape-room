@@ -7,6 +7,7 @@ import { loadScenario } from '@/lib/scenario'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Button } from '@/components/ui/button'
+import { useHydrated } from '@/lib/use-hydrated'
 
 const scenario = loadScenario()
 
@@ -20,6 +21,7 @@ function formatElapsed(startedAt: number | null): string {
 
 export default function CompletePage() {
   const router = useRouter()
+  const hydrated = useHydrated()
   const { sessionComplete, puzzleStates, startedAt, playerName, teamName, reset } = useGameStore(s => ({
     sessionComplete: s.sessionComplete,
     puzzleStates: s.puzzleStates,
@@ -30,8 +32,10 @@ export default function CompletePage() {
   }))
 
   useEffect(() => {
-    if (!playerName) router.replace('/')
-  }, [playerName, router])
+    if (hydrated && !playerName) router.replace('/')
+  }, [hydrated, playerName, router])
+
+  if (!hydrated) return null
 
   const totalHints = puzzleStates.reduce((sum, ps) => sum + ps.hintsRevealed, 0)
   const totalIncorrect = puzzleStates.reduce(

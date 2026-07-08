@@ -5,11 +5,13 @@ import { motion } from 'framer-motion'
 import { useGameStore } from '@/lib/store'
 import { loadScenario } from '@/lib/scenario'
 import { Button } from '@/components/ui/button'
+import { useHydrated } from '@/lib/use-hydrated'
 
 const scenario = loadScenario()
 
 export default function BriefingPage() {
   const router = useRouter()
+  const hydrated = useHydrated()
   const { playerName, sessionStarted, startSession } = useGameStore(s => ({
     playerName: s.playerName,
     sessionStarted: s.sessionStarted,
@@ -17,13 +19,15 @@ export default function BriefingPage() {
   }))
 
   useEffect(() => {
-    if (!playerName) router.replace('/')
-  }, [playerName, router])
+    if (hydrated && !playerName) router.replace('/')
+  }, [hydrated, playerName, router])
 
   const handleStart = () => {
     startSession()
     router.push('/play')
   }
+
+  if (!hydrated) return null
 
   return (
     <main className="min-h-screen flex items-center justify-center p-6">

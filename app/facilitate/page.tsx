@@ -4,10 +4,12 @@ import { useGameStore } from '@/lib/store'
 import { loadScenario } from '@/lib/scenario'
 import { Timer } from '@/components/Timer'
 import { Badge } from '@/components/ui/badge'
+import { useHydrated } from '@/lib/use-hydrated'
 
 const scenario = loadScenario()
 
 export default function FacilitatePage() {
+  const hydrated = useHydrated()
   const state = useGameStore(s => s)
 
   // Sync with participant tab via localStorage storage events
@@ -20,6 +22,8 @@ export default function FacilitatePage() {
     window.addEventListener('storage', handleStorage)
     return () => window.removeEventListener('storage', handleStorage)
   }, [])
+
+  if (!hydrated) return null
 
   const currentPuzzle = scenario.puzzles[state.currentPuzzleIndex]
   const totalHints = state.puzzleStates.reduce((sum, ps) => sum + ps.hintsRevealed, 0)
