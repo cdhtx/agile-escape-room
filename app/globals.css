@@ -149,3 +149,20 @@ body {
     @apply font-sans;
   }
 }
+
+::selection {
+  background-color: rgba(0, 201, 167, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12121a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e1e2e;
+  border-radius: 3px;
+}

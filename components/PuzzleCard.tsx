@@ -99,6 +99,26 @@ export function PuzzleCard({ puzzle, puzzleState, onSubmit }: PuzzleCardProps) {
         hints={puzzle.hints}
         hintsRevealed={puzzleState.hintsRevealed}
       />
+
+      {/* Full-screen flash on correct */}
+      <AnimatePresence>
+        {feedback?.correct && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 flex items-center justify-center bg-game-teal/10 z-50 pointer-events-none"
+          >
+            <motion.p
+              initial={{ scale: 0.8 }}
+              animate={{ scale: 1 }}
+              className="font-mono text-5xl font-bold text-game-teal"
+            >
+              ACCESS GRANTED
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
