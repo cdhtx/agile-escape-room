@@ -7,11 +7,9 @@ const scenario = loadScenario()
 const TOTAL_SECONDS = scenario.durationMinutes * 60
 
 export function Timer() {
-  const { startedAt, sessionStarted, sessionComplete } = useGameStore(s => ({
-    startedAt: s.startedAt,
-    sessionStarted: s.sessionStarted,
-    sessionComplete: s.sessionComplete,
-  }))
+  const startedAt = useGameStore(s => s.startedAt)
+  const sessionStarted = useGameStore(s => s.sessionStarted)
+  const sessionComplete = useGameStore(s => s.sessionComplete)
   const [elapsed, setElapsed] = useState(0)
 
   useEffect(() => {

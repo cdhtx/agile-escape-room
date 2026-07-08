@@ -14,21 +14,12 @@ const scenario = loadScenario()
 export default function PlayPage() {
   const router = useRouter()
   const hydrated = useHydrated()
-  const {
-    sessionStarted,
-    sessionComplete,
-    currentPuzzleIndex,
-    puzzleStates,
-    submitAnswer,
-    playerName,
-  } = useGameStore(s => ({
-    sessionStarted: s.sessionStarted,
-    sessionComplete: s.sessionComplete,
-    currentPuzzleIndex: s.currentPuzzleIndex,
-    puzzleStates: s.puzzleStates,
-    submitAnswer: s.submitAnswer,
-    playerName: s.playerName,
-  }))
+  const sessionStarted = useGameStore(s => s.sessionStarted)
+  const sessionComplete = useGameStore(s => s.sessionComplete)
+  const currentPuzzleIndex = useGameStore(s => s.currentPuzzleIndex)
+  const puzzleStates = useGameStore(s => s.puzzleStates)
+  const submitAnswer = useGameStore(s => s.submitAnswer)
+  const playerName = useGameStore(s => s.playerName)
 
   useEffect(() => {
     if (!hydrated) return

@@ -12,11 +12,9 @@ const scenario = loadScenario()
 export default function BriefingPage() {
   const router = useRouter()
   const hydrated = useHydrated()
-  const { playerName, sessionStarted, startSession } = useGameStore(s => ({
-    playerName: s.playerName,
-    sessionStarted: s.sessionStarted,
-    startSession: s.startSession,
-  }))
+  const playerName = useGameStore(s => s.playerName)
+  const sessionStarted = useGameStore(s => s.sessionStarted)
+  const startSession = useGameStore(s => s.startSession)
 
   useEffect(() => {
     if (hydrated && !playerName) router.replace('/')

@@ -22,14 +22,12 @@ function formatElapsed(startedAt: number | null): string {
 export default function CompletePage() {
   const router = useRouter()
   const hydrated = useHydrated()
-  const { sessionComplete, puzzleStates, startedAt, playerName, teamName, reset } = useGameStore(s => ({
-    sessionComplete: s.sessionComplete,
-    puzzleStates: s.puzzleStates,
-    startedAt: s.startedAt,
-    playerName: s.playerName,
-    teamName: s.teamName,
-    reset: s.reset,
-  }))
+  const sessionComplete = useGameStore(s => s.sessionComplete)
+  const puzzleStates = useGameStore(s => s.puzzleStates)
+  const startedAt = useGameStore(s => s.startedAt)
+  const playerName = useGameStore(s => s.playerName)
+  const teamName = useGameStore(s => s.teamName)
+  const reset = useGameStore(s => s.reset)
 
   useEffect(() => {
     if (hydrated && !playerName) router.replace('/')
