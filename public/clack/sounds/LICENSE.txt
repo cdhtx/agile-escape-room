@@ -1,0 +1,11 @@
+Clack typewriter sounds
+=======================
+
+These sound files are original works, synthesized from scratch (filtered noise
+bursts and damped sinusoids) by scripts/generate-clack-sounds.mjs. No recorded
+or third-party audio samples are used. Regenerate them with:
+
+    node scripts/generate-clack-sounds.mjs
+
+They are released under CC0 1.0 Universal (public domain dedication) and may
+also be used under the license of the project they ship with.
