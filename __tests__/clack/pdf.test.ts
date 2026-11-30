@@ -18,7 +18,8 @@ describe('pdf export helpers', () => {
 
   it('follows the browser fallback chain for unavailable families', () => {
     expect(pickFont('"Calibri", "Courier Prime", monospace', () => false)).toEqual({ kind: 'embedded', family: 'Courier Prime' })
-    expect(pickFont('Georgia, serif', () => false)).toMatchObject({ kind: 'standard', family: 'Times', requested: 'serif' })
+    expect(pickFont('Georgia, serif', () => false)).toMatchObject({ kind: 'standard', family: 'Times', requested: 'Georgia' })
+    expect(pickFont('"Georgia"', () => false)).toMatchObject({ kind: 'standard', family: 'Times', requested: 'Georgia' })
     expect(standardFamilyFor('Calibri')).toBe('Helvetica')
     expect(standardFamilyFor('Garamond')).toBe('Times')
   })

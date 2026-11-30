@@ -78,13 +78,17 @@ export function standardFamilyFor(name: string): StdFamily {
  */
 export function pickFont(stack: string, available: (family: string) => boolean = () => true): FontPick {
   const fams = parseFamilies(stack)
+  // Name the family the writer chose in notices, even when the browser fell through to a generic.
+  const requested = fams.find((f) => !GENERIC[f.toLowerCase()]) ?? fams[0] ?? 'This font'
   for (const f of fams) {
     if (f.toLowerCase() === COURIER_PRIME.toLowerCase()) return { kind: 'embedded', family: COURIER_PRIME }
     const generic = GENERIC[f.toLowerCase()]
-    if (generic) return { kind: 'standard', family: generic, requested: f }
+    if (generic) return { kind: 'standard', family: generic, requested }
     // The browser falls through to the next family when this one is missing; so do we.
     if (available(f)) return { kind: 'standard', family: standardFamilyFor(f), requested: f }
   }
+  // Nothing in the list is available: the browser uses its default (serif) font.
+  if (fams.length) return { kind: 'standard', family: 'Times', requested }
   return { kind: 'embedded', family: COURIER_PRIME }
 }
 
@@ -154,7 +158,7 @@ export async function exportPdf(input: PdfExportInput): Promise<{ blob: Blob; fa
     /* ignore */
   }
 
-  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
+  const { PDFDocument, StandardFonts, rgb, setCharacterSqueeze } = await import('pdf-lib')
 
   const root = view.dom as HTMLElement
   const sheetRect = sheet.getBoundingClientRect()
@@ -355,7 +359,16 @@ export async function exportPdf(input: PdfExportInput): Promise<{ blob: Blob; fa
     const enc = encodable(w.text, charsets.get(font)!)
     if (enc.replaced) replacedAny = true
     const sizePt = w.style.sizePx * PT
+    // A fallback font may be wider than what the browser rendered; squeeze the word into its
+    // measured box so it never collides with the next one (never stretched).
+    let squeeze = 100
+    if (w.style.pick.kind === 'standard' && w.width > 0) {
+      const pdfW = font.widthOfTextAtSize(enc.text, sizePt)
+      if (pdfW > w.width * PT * 1.01) squeeze = Math.max(50, ((w.width * PT) / pdfW) * 100)
+    }
+    if (squeeze !== 100) page.pushOperators(setCharacterSqueeze(squeeze))
     page.drawText(enc.text, { x: w.x * PT, y: H - w.baseline * PT, size: sizePt, font, color: black })
+    if (squeeze !== 100) page.pushOperators(setCharacterSqueeze(100))
 
     if (w.style.underline) {
       const y = w.baseline + w.style.sizePx * 0.15
