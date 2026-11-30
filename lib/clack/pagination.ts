@@ -80,8 +80,11 @@ export const paginationKey = new PluginKey<PagState>('clackPagination')
 
 const META = 'clackPagination'
 
-/** Allow sub-pixel rounding so print engines never push a line onto an extra page. */
-const EPS = 0.5
+/**
+ * Negative tolerance: a line must fit with 1px to spare, so sub-pixel rounding in
+ * a print engine never pushes it onto an extra page.
+ */
+const EPS = -1
 
 function gapWidget(b: PageBreak, index: number) {
   return Decoration.widget(
@@ -224,7 +227,7 @@ export function measureBreaks(view: EditorView, geom: PageGeometry, measuringHos
         }
         if (i === 0) {
           // Break before the whole block; keep a heading with the paragraph that follows it.
-          if (pendingHeading && pendingHeading.top > pageStart + EPS) {
+          if (pendingHeading && pendingHeading.top > pageStart + 1) {
             pushBreak(pendingHeading.pos, pendingHeading.top, false, false)
             // Re-check this block's lines against the new page.
             i = -1

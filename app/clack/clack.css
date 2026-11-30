@@ -1,0 +1,891 @@
+/* Clack editor chrome. Manuscript typography lives in lib/clack/manuscript-css.ts. */
+
+.clack-app {
+  /* Daylight Studio (default) */
+  --desk: #e9e3d8;
+  --desk-grain: #e3dccf;
+  --chrome: #f7f3ec;
+  --chrome-2: #efe9de;
+  --line: #d6cdbd;
+  --text: #24211c;
+  --muted: #6e665a;
+  --accent: #a8322a;
+  --accent-ink: #fff;
+  --paper: #fffdf8;
+  --paper-edge: rgba(60, 45, 25, 0.16);
+  --clack-ink: #1b1a17;
+  --sel: rgba(168, 50, 42, 0.18);
+  --focus: #1f5fbf;
+  --ok: #2f7d4f;
+  --warn: #9a6400;
+  --err: #b3261e;
+  --tool-hover: rgba(36, 33, 28, 0.07);
+  --tool-on: rgba(168, 50, 42, 0.12);
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  background: var(--desk);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color-scheme: light;
+}
+
+.clack-app[data-theme='night'] {
+  /* Night Desk */
+  --desk: #15120e;
+  --desk-grain: #1a1611;
+  --chrome: #1f1b16;
+  --chrome-2: #29241d;
+  --line: #3a332a;
+  --text: #ebe3d5;
+  --muted: #a39887;
+  --accent: #e07a5f;
+  --accent-ink: #1a1510;
+  --paper: #26221c;
+  --paper-edge: rgba(0, 0, 0, 0.55);
+  --clack-ink: #eee5d4;
+  --sel: rgba(224, 122, 95, 0.28);
+  --focus: #8ab4ff;
+  --ok: #7cc79a;
+  --warn: #e3b25c;
+  --err: #ff8a80;
+  --tool-hover: rgba(235, 227, 213, 0.08);
+  --tool-on: rgba(224, 122, 95, 0.2);
+  color-scheme: dark;
+}
+
+.clack-app *,
+.clack-app *::before,
+.clack-app *::after {
+  box-sizing: border-box;
+}
+
+.clack-app :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.clack-app .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.clack-skip {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  z-index: 50;
+  background: var(--chrome);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.clack-skip:focus {
+  top: 8px;
+}
+
+.clack-loading {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+.clack-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 12px;
+  background: var(--chrome);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.clack-wordmark {
+  display: inline-block;
+  width: 74px;
+  height: 22px;
+  margin: 0 4px 0 2px;
+  background-color: var(--text);
+  -webkit-mask: url(/clack/clack-wordmark.svg) center / contain no-repeat;
+  mask: url(/clack/clack-wordmark.svg) center / contain no-repeat;
+  flex: none;
+}
+
+.clack-chrome-btn,
+.clack-tool,
+.clack-seg,
+.clack-btn,
+.clack-zoom-value {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.clack-chrome-btn {
+  height: 32px;
+  padding: 0 10px;
+  font-weight: 500;
+}
+.clack-chrome-btn:hover,
+.clack-tool:hover:not(:disabled),
+.clack-zoom-value:hover {
+  background: var(--tool-hover);
+}
+.clack-chrome-btn.is-on,
+.clack-chrome-btn.is-open {
+  background: var(--tool-on);
+}
+
+.clack-icon-btn {
+  width: 32px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
+.clack-icon {
+  display: block;
+  flex: none;
+}
+
+.clack-title-wrap {
+  min-width: 0;
+}
+
+.clack-title {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 8px;
+  max-width: 34vw;
+  text-overflow: ellipsis;
+}
+.clack-title:hover {
+  border-color: var(--line);
+}
+.clack-title:focus {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+.clack-status-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.clack-save-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.clack-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.clack-save-status.is-saving .clack-dot {
+  background: var(--warn);
+  animation: clack-pulse 1s ease-in-out infinite;
+}
+.clack-save-status.is-failed {
+  color: var(--err);
+  font-weight: 600;
+}
+.clack-save-status.is-failed .clack-dot {
+  background: var(--err);
+}
+@keyframes clack-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.clack-dest-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.clack-dest-status > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clack-dest-status .clack-icon {
+  width: 14px;
+  height: 14px;
+}
+.clack-dest-status.is-pending {
+  color: var(--warn);
+}
+.clack-dest-status.is-ok {
+  color: var(--ok);
+}
+.clack-dest-status.is-error {
+  color: var(--err);
+  border-color: currentColor;
+  white-space: normal;
+}
+
+.clack-link {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  text-decoration: underline;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.clack-spacer {
+  flex: 1;
+}
+
+.clack-sound {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.clack-segmented {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--chrome-2);
+}
+.clack-seg {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.clack-seg:hover {
+  color: var(--text);
+}
+.clack-seg.is-on {
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.clack-volume {
+  width: 76px;
+  accent-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- menu */
+
+.clack-menu-wrap {
+  position: relative;
+}
+.clack-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 30;
+  min-width: 250px;
+  padding: 5px;
+  background: var(--chrome);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.clack-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 7px 10px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.clack-menu-item:focus,
+.clack-menu-item:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  outline: none;
+}
+.clack-menu-item[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+.clack-menu-sep {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--line);
+}
+.clack-kbd {
+  font: inherit;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------------- toolbar */
+
+.clack-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 5px 12px;
+  background: var(--chrome-2);
+  border-bottom: 1px solid var(--line);
+}
+.clack-tool {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  display: inline-grid;
+  place-items: center;
+}
+.clack-tool.is-on {
+  background: var(--tool-on);
+  color: var(--accent);
+}
+.clack-tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.clack-tool-group {
+  display: inline-flex;
+  gap: 2px;
+}
+.clack-tool-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 5px;
+  background: var(--line);
+}
+
+.clack-select,
+.clack-input {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  height: 30px;
+  padding: 0 8px;
+}
+.clack-style-select {
+  min-width: 160px;
+}
+.clack-size-select {
+  width: 64px;
+}
+
+/* ---------------------------------------------------------------- body */
+
+.clack-body {
+  display: flex;
+  min-height: 0;
+}
+
+.clack-sidebar {
+  width: 196px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--chrome);
+  border-right: 1px solid var(--line);
+}
+.clack-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 8px 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.clack-tab {
+  flex: 1;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 7px 0 8px;
+  cursor: pointer;
+}
+.clack-tab[aria-selected='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+.clack-panel {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 10px 24px;
+}
+
+.clack-thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.clack-thumb {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.clack-thumb-paper {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 3px var(--paper-edge);
+  border-radius: 2px;
+}
+.clack-thumb.is-current .clack-thumb-paper {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+.clack-thumb.is-current {
+  color: var(--text);
+  font-weight: 700;
+}
+.clack-thumb-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.clack-thumb-content {
+  position: absolute;
+  display: block;
+}
+.clack-thumb-num {
+  font-size: 11px;
+}
+
+.clack-outline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.clack-outline-item {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  padding: 5px 8px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clack-outline-item:hover {
+  background: var(--tool-hover);
+}
+.clack-outline-l1 .clack-outline-item {
+  font-weight: 600;
+}
+.clack-outline-l2 .clack-outline-item {
+  padding-left: 20px;
+}
+.clack-outline-l3 .clack-outline-item {
+  padding-left: 32px;
+  color: var(--muted);
+}
+.clack-empty {
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 8px 4px;
+}
+.clack-empty-title {
+  color: var(--text);
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.clack-muted {
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- manuscript */
+
+.clack-scroller {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 32px 40px 64px;
+  background: radial-gradient(ellipse at 50% 0%, var(--desk-grain), var(--desk) 70%);
+  overscroll-behavior: contain;
+}
+.clack-zoom-sizer {
+  position: relative;
+  margin: 0 auto;
+}
+.clack-sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.clack-page {
+  position: absolute;
+  left: 0;
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px var(--paper-edge),
+    0 8px 24px var(--paper-edge);
+}
+.clack-page-num {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--clack-font, 'Courier Prime', monospace);
+  font-size: 11px;
+  color: var(--muted);
+  user-select: none;
+}
+.clack-editor-host {
+  position: absolute;
+}
+.clack-app .clack-ms.ProseMirror {
+  caret-color: var(--accent);
+}
+.clack-app .clack-ms ::selection {
+  background: var(--sel);
+}
+.clack-app .clack-inactive-sel {
+  background: var(--sel);
+}
+.clack-measuring .clack-gap {
+  display: none !important;
+}
+.clack-app .clack-page-break::after {
+  content: 'Page break';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+.clack-app .clack-page-break::after {
+  -webkit-text-stroke: 4px var(--paper);
+  paint-order: stroke fill;
+}
+.clack-app .ProseMirror-selectednode {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.clack-app .ProseMirror-hideselection *::selection {
+  background: transparent;
+}
+.clack-app .ProseMirror-hideselection {
+  caret-color: transparent;
+}
+.clack-app .ProseMirror {
+  position: relative;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  -webkit-font-variant-ligatures: none;
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0;
+}
+.clack-app .ProseMirror-separator {
+  display: inline !important;
+  border: none !important;
+  margin: 0 !important;
+}
+
+/* ---------------------------------------------------------------- status bar */
+
+.clack-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 4px 12px;
+  min-height: 32px;
+  background: var(--chrome);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.clack-statusbar > span:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+.clack-font-warning {
+  color: var(--warn);
+}
+.clack-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.clack-zoom .clack-tool {
+  height: 24px;
+  min-width: 24px;
+  font-size: 15px;
+}
+.clack-zoom-value {
+  min-width: 52px;
+  height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.clack-hint-inline {
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- dialogs */
+
+.clack-dialog {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--chrome);
+  color: var(--text);
+  width: min(440px, calc(100vw - 32px));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  font: 13px/1.5 Inter, system-ui, sans-serif;
+}
+.clack-dialog-wide {
+  width: min(560px, calc(100vw - 32px));
+}
+.clack-dialog::backdrop {
+  background: rgba(20, 16, 10, 0.4);
+}
+.clack-dialog-inner {
+  padding: 20px 22px 18px;
+}
+.clack-dialog-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.clack-dialog-body p {
+  margin: 0 0 8px;
+}
+.clack-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+.clack-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-color: var(--line);
+  background: var(--paper);
+  font-weight: 500;
+}
+.clack-btn:hover {
+  background: var(--chrome-2);
+}
+.clack-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.clack-btn-primary:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+.clack-btn:disabled,
+.clack-btn[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+.clack-field-label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: 500;
+}
+.clack-field-label .clack-input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.clack-dialog .clack-input {
+  width: 100%;
+}
+.clack-input-short {
+  max-width: 120px;
+}
+.clack-fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0 0 12px;
+  padding: 8px 12px 12px;
+}
+.clack-fieldset legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+.clack-radio {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+}
+.clack-margin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+.clack-margin-field {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+.clack-row {
+  display: flex;
+  gap: 8px;
+}
+.clack-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.clack-error-text {
+  color: var(--err);
+  font-size: 12px;
+}
+.clack-file {
+  display: block;
+  margin-top: 6px;
+}
+.clack-subhead {
+  margin: 16px 0 6px;
+  font-size: 13px;
+}
+.clack-open-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.clack-recent {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 300px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.clack-recent li + li {
+  border-top: 1px solid var(--line);
+}
+.clack-recent-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.clack-recent-item:hover {
+  background: var(--tool-hover);
+}
+.clack-recent-title {
+  font-weight: 600;
+}
+.clack-recent-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.clack-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 10px 14px;
+  background: var(--text);
+  color: var(--chrome);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.clack-toast .clack-link {
+  color: inherit;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .clack-volume,
+  .clack-status-group .clack-dest-status > span {
+    display: none;
+  }
+}
+
+@media print {
+  .clack-app {
+    display: none !important;
+  }
+}
