@@ -86,7 +86,6 @@ function loadUi(): UiPrefs {
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
 const MOD = isMac ? '⌘' : 'Ctrl+'
 const SHIFT = isMac ? '⇧' : 'Shift+'
-const ALT = isMac ? '⌥' : 'Alt+'
 
 /* ------------------------------------------------- inactive selection plugin */
 
@@ -772,7 +771,7 @@ export default function ClackApp() {
       }
     },
     // showConflict is defined below and stable via ref
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
     [snapshot, setDriveDestination, driveErrorStatus],
   )
 
